@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0d0d0d;
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        h1 { font-size: 22px; color: #00ff88; margin-bottom: 8px; }
+        .subtitle { color: #555; font-size: 12px; margin-bottom: 32px; }
+        .back { 
+            display: inline-block; margin-bottom: 24px;
+            color: #555; text-decoration: none; font-size: 12px;
+        }
+        .back:hover { color: #00ff88; }
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            text-align: left; padding: 10px 16px;
+            font-size: 11px; text-transform: uppercase;
+            letter-spacing: 0.1em; color: #555;
+            border-bottom: 1px solid #222;
+        }
+        td { padding: 12px 16px; font-size: 13px; border-bottom: 1px solid #1a1a1a; }
+        tr:hover td { background: #111; }
+        .url { color: #aaa; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .safe { color: #00ff88; }
+        .probably-safe { color: #88ff00; }
+        .suspicious { color: #ffaa00; }
+        .phishing { color: #ff4444; }
+        .score { color: #888; }
+        .time { color: #444; font-size: 11px; }
+        .empty { text-align: center; padding: 60px; color: #333; }
+    </style>
+</head>
+<body>
+    <a class="back" href="/">← Back to Scanner</a>
+    <h1>Scan History</h1>
+    <p class="subtitle">All past URL scans — newest first</p>
+
+    {% if scans %}
+    <table>
+        <thead>
+            <tr>
+                <th>URL</th>
+                <th>Verdict</th>
+                <th>Score</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for scan in scans %}
+            <tr>
+                <td class="url" title="{{ scan.url }}">{{ scan.url }}</td>
+                <td>
+                    {% if scan.verdict == "Safe" %}
+                        <span class="safe">{{ scan.verdict }}</span>
+                    {% elif scan.verdict == "Probably Safe" %}
+                        <span class="probably-safe">{{ scan.verdict }}</span>
+                    {% elif scan.verdict == "Suspicious" %}
+                        <span class="suspicious">{{ scan.verdict }}</span>
+                    {% else %}
+                        <span class="phishing">{{ scan.verdict }}</span>
+                    {% endif %}
+                </td>
+                <td class="score">{{ scan.score|floatformat:2 }}%</td>
+                <td class="time">{{ scan.timestamp }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No scans yet. Go scan some URLs!</div>
+    {% endif %}
+</body>
+</html>

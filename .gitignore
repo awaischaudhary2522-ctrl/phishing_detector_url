@@ -1,0 +1,7 @@
+ml/malicious_phish.csv
+ml/rf_model.pkl
+ml/scaler.pkl
+model.pth
+__pycache__/
+*.pyc
+db.sqlite3
